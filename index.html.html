@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Battery Reverse Supply Chain — Expert Consultation Survey</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1B365D',
+              dark: '#132744',
+              light: '#2A4B7C',
+              soft: '#EEF3F9',
+            },
+            tealmuted: {
+              DEFAULT: '#2E6F7E',
+              dark: '#235662',
+              light: '#E6F2F4',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Subtle custom scrollbar for matrix table */
+    .matrix-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .matrix-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 9999px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .matrix-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Smooth modal fade */
+    .fade-in {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-tealmuted/20 selection:text-navy">
+
+  <!-- =========================================================
+       STICKY TOP PROGRESS BAR & AUTO-SAVE HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-navy text-white flex items-center justify-center font-bold text-sm shrink-0">
+            EV
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-semibold text-navy truncate">
+              EV Battery Reverse Supply Chain — Expert Survey
+            </h1>
+            <p class="text-xs text-slate-500 truncate">
+              MBA (Business Analytics) Study • Central University of Andhra Pradesh
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4">
+          <!-- Auto-save status -->
+          <span id="autosave-status" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Draft saved
+          </span>
+          <!-- Progress summary pill -->
+          <div class="text-xs font-medium text-navy bg-navy-soft px-3 py-1.5 rounded-full">
+            <span id="progress-pairs-count">0</span> / 55 pairs
+          </div>
+          <!-- Reset button -->
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="text-xs font-medium text-slate-500 hover:text-rose-600 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 transition"
+            title="Clear all saved answers"
+          >
+            Reset Draft
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress bar & live metrics -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-tealmuted rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <div class="text-[11px] sm:text-xs text-slate-600 whitespace-nowrap flex items-center gap-2.5">
+          <span><strong id="metric-yes" class="text-tealmuted">0</strong> direct links</span>
+          <span class="text-slate-300">|</span>
+          <span><strong id="metric-reasons" class="text-navy">0</strong> reasons written</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+       ========================================================= -->
+  <main id="survey-main" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- Welcome & Confidentiality Banner -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-tealmuted-light text-tealmuted">
+            Industry & Domain Expert Consultation
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-navy tracking-tight">
+            How Key Factors Directly Influence Each Other in the EV Battery Reverse Supply Chain
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Thank you for sharing your practical experience on EV battery collection, testing, second-life reuse, dismantling, and material recovery. This survey asks you to judge whether <strong>11 core factors</strong> directly influence one another—and briefly explain <strong>why</strong> where a direct influence exists. No academic modelling background is needed.
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 space-y-2 md:w-72 shrink-0">
+          <div class="flex items-center gap-2 font-semibold text-navy">
+            <svg class="w-4 h-4 text-tealmuted shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Estimated Time: 15–25 minutes
+          </div>
+          <p class="leading-relaxed">
+            <strong>Confidentiality:</strong> Participation is voluntary and strictly for academic research. Your name and organisation remain confidential; findings are reported only in aggregated, anonymised form.
+          </p>
+        </div>
+      </div>
+
+      <!-- Collapsible 30-Second Instructions & Reference Guide Controls -->
+      <div class="mt-5 pt-5 border-t border-slate-100 flex flex-wrap gap-3">
+        <button
+          type="button"
+          onclick="togglePanel('instructions-panel', 'instructions-chevron')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-navy-soft text-navy hover:bg-navy/10 transition"
+        >
+          <span>30-Second Instructions (How to Answer)</span>
+          <svg id="instructions-chevron" class="w-4 h-4 transition-transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="togglePanel('reference-panel', 'reference-chevron')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-tealmuted-light text-tealmuted hover:bg-tealmuted/15 transition"
+        >
+          <span>Reference Guide: All 11 Factors &amp; 33 Sub-factors</span>
+          <svg id="reference-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+      </div>
+
+      <!-- Collapsible Instructions Panel (Open by default) -->
+      <div id="instructions-panel" class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 text-sm text-slate-700 space-y-3">
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200/80">
+            <div class="font-semibold text-navy mb-1">1. Judge Direct Influence Only</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mark an influence only when Factor A <strong>directly</strong> affects Factor B in practice—not just because both are important, and not through an indirect chain.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200/80">
+            <div class="font-semibold text-navy mb-1">2. "No Direct Effect" is Normal</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Many pairs do not directly affect each other. Selecting <strong>No direct effect</strong> is completely normal and helps keep the findings accurate.
+            </p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200/80">
+            <div class="font-semibold text-navy mb-1">3. Add a Short "Why" for Yes</div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Whenever you select a direct effect, write 1–2 brief sentences explaining <strong>how or why</strong> it happens. If both directions apply, explain each direction briefly.
+            </p>
+          </div>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-xl px-4 py-3 text-xs text-amber-950 leading-relaxed">
+          <strong>Direct vs. Indirect Example:</strong> If <em>Government rules (F11)</em> mandate <em>Digital battery passports (F3)</em>, and passports improve <em>AI decision tools (F4)</em>, then <strong>F11 → F3</strong> and <strong>F3 → F4</strong> are <strong>direct</strong>, while <strong>F11 → F4</strong> is <strong>indirect</strong> (do not mark F11 → F4 as direct unless rules directly regulate AI tools).
+        </div>
+      </div>
+
+      <!-- Collapsible Reference Guide Panel (Closed by default) -->
+      <div id="reference-panel" class="hidden mt-4 bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div class="px-4 py-3 bg-navy text-white flex items-center justify-between">
+          <span class="text-sm font-semibold">Authoritative Reference Guide: 11 Main Factors &amp; 33 Sub-factors</span>
+          <button type="button" onclick="togglePanel('reference-panel', 'reference-chevron')" class="text-xs text-slate-200 hover:text-white underline">
+            Hide
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                <th class="py-2.5 px-3.5 font-semibold w-44">Code &amp; Short Label</th>
+                <th class="py-2.5 px-3.5 font-semibold w-52">Official Factor Name</th>
+                <th class="py-2.5 px-3.5 font-semibold w-64">Included Sub-factors</th>
+                <th class="py-2.5 px-3.5 font-semibold">Plain-Language Meaning</th>
+              </tr>
+            </thead>
+            <tbody id="reference-table-body" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: RESPONDENT PROFILE
+         ========================================================= -->
+    <section id="section-profile" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-tealmuted">Section 1</span>
+          <h2 class="text-lg font-bold text-navy">About You (Respondent Profile)</h2>
+        </div>
+        <span class="text-xs text-slate-500"><span class="text-rose-500">*</span> Required fields</span>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <div>
+          <label for="prof-name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Full Name <span class="font-normal text-slate-400">(Optional)</span>
+          </label>
+          <input
+            id="prof-name"
+            type="text"
+            placeholder="e.g., Dr. Ananya Sharma"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+          />
+        </div>
+
+        <div>
+          <label for="prof-role" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Current Role / Designation <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="prof-role"
+            type="text"
+            placeholder="e.g., Head of Battery Recycling Operations"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+          />
+        </div>
+
+        <div>
+          <label for="prof-org" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Organisation / Institution <span class="font-normal text-slate-400">(Optional)</span>
+          </label>
+          <input
+            id="prof-org"
+            type="text"
+            placeholder="e.g., GreenCell Recycling Pvt. Ltd."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+          />
+        </div>
+
+        <div>
+          <label for="prof-qual" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Highest Educational Qualification <span class="text-rose-500">*</span>
+          </label>
+          <select
+            id="prof-qual"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+          >
+            <option value="">Select qualification...</option>
+            <option value="Undergraduate">Undergraduate (B.Tech / B.E. / B.Sc / BBA)</option>
+            <option value="Postgraduate">Postgraduate (M.Tech / MBA / M.Sc)</option>
+            <option value="Doctorate">Doctorate (PhD)</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="prof-exp" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Years of Relevant Experience <span class="text-rose-500">*</span>
+          </label>
+          <select
+            id="prof-exp"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+          >
+            <option value="">Select experience...</option>
+            <option value="Under 3 years">Under 3 years</option>
+            <option value="3–5 years">3–5 years</option>
+            <option value="6–10 years">6–10 years</option>
+            <option value="11–15 years">11–15 years</option>
+            <option value="More than 15 years">More than 15 years</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="prof-expertise" class="block text-xs font-semibold text-slate-700 mb-1.5">
+            Primary Area of Expertise <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="prof-expertise"
+            type="text"
+            placeholder="e.g., Hydrometallurgy, Reverse Logistics, Battery BMS"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+          />
+        </div>
+      </div>
+
+      <!-- Organisation Type Multi-select Chips -->
+      <div class="mt-5">
+        <label class="block text-xs font-semibold text-slate-700 mb-2">
+          Organisation Type <span class="font-normal text-slate-400">(Select all that apply)</span>
+        </label>
+        <div id="org-type-chips" class="flex flex-wrap gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: DUAL SYNCED ASSESSMENT VIEWS
+         ========================================================= -->
+    <section id="section-assessment" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-tealmuted">Section 2</span>
+          <h2 class="text-lg font-bold text-navy">Direct-Influence Assessment</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Choose whichever view feels faster—both views stay 100% synced in real time.
+          </p>
+        </div>
+
+        <!-- View Switcher Tabs -->
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start md:self-auto">
+          <button
+            id="tab-cards"
+            type="button"
+            onclick="switchView('cards')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-navy shadow-sm"
+          >
+            Guided 55-Pair Cards
+          </button>
+          <button
+            id="tab-matrix"
+            type="button"
+            onclick="switchView('matrix')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-navy"
+          >
+            11×11 Matrix Grid
+          </button>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           VIEW A: GUIDED 55-PAIR CARDS (DEFAULT)
+           ===================================================== -->
+      <div id="view-cards" class="mt-5 space-y-5">
+        <!-- Filter & Bulk Action Toolbar -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter="all" onclick="setCardFilter('all')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white transition">
+              All (<span id="count-all">55</span>)
+            </button>
+            <button type="button" data-filter="unanswered" onclick="setCardFilter('unanswered')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-navy/40 transition">
+              Unanswered (<span id="count-unanswered">55</span>)
+            </button>
+            <button type="button" data-filter="has_effect" onclick="setCardFilter('has_effect')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-navy/40 transition">
+              Has Direct Effect (<span id="count-has-effect">0</span>)
+            </button>
+            <button type="button" data-filter="missing_reason" onclick="setCardFilter('missing_reason')" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-amber-400 transition">
+              Missing "Why" (<span id="count-missing-reason">0</span>)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Part Selector -->
+            <select
+              id="part-selector"
+              onchange="setPartFilter(this.value)"
+              class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-tealmuted/30"
+            >
+              <option value="all">All Parts (F1 – F10)</option>
+              <!-- Populated by JS -->
+            </select>
+
+            <!-- Bulk Set Unanswered to No -->
+            <button
+              type="button"
+              onclick="openBulkZeroModal()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-tealmuted text-tealmuted hover:bg-tealmuted hover:text-white transition"
+            >
+              Set Unanswered Pairs to No Direct Effect
+            </button>
+          </div>
+        </div>
+
+        <!-- Cards List Container -->
+        <div id="cards-container" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- =====================================================
+           VIEW B: 11×11 INTERACTIVE MATRIX GRID
+           ===================================================== -->
+      <div id="view-matrix" class="hidden mt-5 space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-600">
+          <div class="space-y-1">
+            <p class="font-semibold text-navy text-sm">
+              How to read this grid: <span class="text-tealmuted">Row (↓) directly influences Column (→)</span>
+            </p>
+            <p>
+              Click any cell to mark <strong>Yes (1)</strong> or <strong>No (0)</strong> and enter your brief "Why" explanation. Hover over any factor header to see its full sub-factors.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-tealmuted inline-block"></span> Yes + Reason</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-tealmuted/80 ring-2 ring-amber-400 inline-block"></span> Yes (Needs Why)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span> No (0)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-white border border-slate-300 inline-block"></span> Unfilled</span>
+          </div>
+        </div>
+
+        <div class="matrix-scroll overflow-x-auto border border-slate-200 rounded-xl">
+          <table id="matrix-table" class="w-full border-collapse text-xs">
+            <!-- Populated by JS -->
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <p class="text-xs text-slate-500">
+            Tip: Fill in only the direct influences you see, then click the button on the right to set all remaining unfilled cells to No (0).
+          </p>
+          <button
+            type="button"
+            onclick="openBulkZeroModal()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-tealmuted text-tealmuted hover:bg-tealmuted hover:text-white transition"
+          >
+            Set Unfilled Cells to No (0)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: ADDITIONAL COMMENTS & FOLLOW-UP CONSENT
+         ========================================================= -->
+    <section id="section-comments" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="pb-4 border-b border-slate-100">
+        <span class="text-xs font-semibold uppercase tracking-wider text-tealmuted">Section 3</span>
+        <h2 class="text-lg font-bold text-navy">Additional Comments &amp; Optional Follow-Up</h2>
+      </div>
+
+      <div>
+        <label for="extra-comments" class="block text-xs font-semibold text-slate-700 mb-1.5">
+          Are there any other practical challenges, constraints, or key relationships in the EV battery reverse supply chain you would like to highlight? <span class="font-normal text-slate-400">(Optional)</span>
+        </label>
+        <textarea
+          id="extra-comments"
+          rows="3"
+          placeholder="Share any additional industry perspective here..."
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted transition"
+        ></textarea>
+      </div>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+        <div class="text-xs sm:text-sm font-medium text-navy">
+          Optional 5-Minute Follow-Up Check:
+          <span class="font-normal text-slate-600">
+            Once we combine all expert inputs into a draft framework, may we contact you for a brief 5-minute review of a few key indirect relationships?
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input type="radio" name="followup-consent" value="yes" class="accent-tealmuted w-4 h-4" />
+            Yes, you may contact me
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+            <input type="radio" name="followup-consent" value="no" class="accent-tealmuted w-4 h-4" />
+            No, thank you
+          </label>
+        </div>
+        <div id="followup-email-wrap" class="hidden pt-1 max-w-md">
+          <label for="followup-email" class="block text-xs font-medium text-slate-600 mb-1">
+            Email address (also used if you'd like a copy of the study summary)
+          </label>
+          <input
+            id="followup-email"
+            type="email"
+            placeholder="name@company.com"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted"
+          />
+        </div>
+      </div>
+
+      <!-- Submit Bar -->
+      <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <p class="text-xs text-slate-500">
+          Questions or feedback? Contact <strong>Sumant Prashant Ghantewar</strong> (<a href="mailto:sumant.25mba33@cuap.edu.in" class="text-tealmuted underline">sumant.25mba33@cuap.edu.in</a>).
+        </p>
+        <button
+          type="button"
+          onclick="handleReviewAndSubmit()"
+          class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+        >
+          Review &amp; Submit Survey
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       THANK YOU & RESEARCH EXPORT VIEW (SHOWN AFTER SUBMIT)
+       ========================================================= -->
+  <section id="thank-you-view" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6 fade-in">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm text-center space-y-4">
+      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2 class="text-2xl font-bold text-navy">Thank You for Your Contribution!</h2>
+      <p class="text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+        Your practical insights on the EV battery reverse supply chain have been recorded. Below is a summary of your response along with research-ready export files.
+      </p>
+      <div id="webhook-status-banner" class="hidden max-w-lg mx-auto text-xs px-4 py-2.5 rounded-xl"></div>
+
+      <!-- Summary Stats -->
+      <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto pt-2">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div id="summary-pairs" class="text-xl font-bold text-navy">55</div>
+          <div class="text-[11px] text-slate-500">Pairs Evaluated</div>
+        </div>
+        <div class="bg-tealmuted-light border border-tealmuted/20 rounded-xl p-3">
+          <div id="summary-yes" class="text-xl font-bold text-tealmuted">0</div>
+          <div class="text-[11px] text-slate-600">Direct Links Found</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div id="summary-reasons" class="text-xl font-bold text-navy">0</div>
+          <div class="text-[11px] text-slate-500">Explanations Saved</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Research-Ready Exports Panel -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-tealmuted">Research Data Exports</span>
+        <h3 class="text-lg font-bold text-navy">Download Structured Files</h3>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Download your response files to share with the research team or import directly into Excel for matrix analysis.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3">
+        <button
+          type="button"
+          onclick="downloadIRMCSV()"
+          class="flex flex-col items-start gap-1.5 p-4 rounded-xl border border-slate-200 hover:border-tealmuted hover:bg-tealmuted-light/40 transition text-left"
+        >
+          <span class="text-xs font-bold text-navy">1. EV_Battery_IRM_11x11.csv</span>
+          <span class="text-[11px] text-slate-500">11×11 binary Initial Reachability Matrix (with 1s on diagonal)</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadInterpretiveCSV()"
+          class="flex flex-col items-start gap-1.5 p-4 rounded-xl border border-slate-200 hover:border-tealmuted hover:bg-tealmuted-light/40 transition text-left"
+        >
+          <span class="text-xs font-bold text-navy">2. EV_Battery_TISM_Interpretive_Logic.csv</span>
+          <span class="text-[11px] text-slate-500">All 110 directed links, Yes/No, 1/0, SSIM code &amp; explanations</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadFullJSON()"
+          class="flex flex-col items-start gap-1.5 p-4 rounded-xl border border-slate-200 hover:border-tealmuted hover:bg-tealmuted-light/40 transition text-left"
+        >
+          <span class="text-xs font-bold text-navy">3. EV_Battery_TISM_Full_Response.json</span>
+          <span class="text-[11px] text-slate-500">Complete profile, matrix, SSIM &amp; interpretive knowledge base</span>
+        </button>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
+        <button
+          type="button"
+          onclick="returnToEditSurvey()"
+          class="text-xs font-semibold text-slate-600 hover:text-navy underline"
+        >
+          ← Return to edit responses
+        </button>
+        <span class="text-xs text-slate-400">Central University of Andhra Pradesh • MBA Business Analytics</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MATRIX CELL QUICK POPOVER MODAL
+       ========================================================= -->
+  <div id="cell-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-5 sm:p-6 space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="cell-modal-badge" class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy-soft text-navy mb-1">F1 → F2</span>
+          <h3 id="cell-modal-title" class="text-base font-bold text-navy leading-snug"></h3>
+        </div>
+        <button type="button" onclick="closeCellModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button id="cell-btn-yes" type="button" onclick="setCellModalChoice(1)" class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition">
+          Yes (1) — Direct
+        </button>
+        <button id="cell-btn-no" type="button" onclick="setCellModalChoice(0)" class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition">
+          No (0) — None
+        </button>
+        <button id="cell-btn-clear" type="button" onclick="setCellModalChoice(null)" class="py-2.5 px-3 rounded-xl border text-xs font-semibold transition">
+          Unfilled (—)
+        </button>
+      </div>
+
+      <div id="cell-modal-reason-wrap" class="hidden space-y-1.5">
+        <label for="cell-modal-reason" class="block text-xs font-semibold text-slate-700">
+          Briefly explain how or why this direct influence happens <span class="text-rose-500">*</span>
+        </label>
+        <textarea
+          id="cell-modal-reason"
+          rows="3"
+          placeholder="Write 1–2 short sentences..."
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeCellModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">
+          Cancel
+        </button>
+        <button type="button" onclick="saveCellModal()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-dark">
+          Save Cell
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GENERAL CONFIRMATION / VALIDATION MODAL
+       ========================================================= -->
+  <div id="general-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-5 sm:p-6 space-y-4 fade-in">
+      <h3 id="general-modal-title" class="text-base font-bold text-navy"></h3>
+      <div id="general-modal-body" class="text-sm text-slate-600 space-y-2 leading-relaxed"></div>
+      <div id="general-modal-actions" class="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-navy text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg fade-in"></div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPT
+       ========================================================= -->
+  <script>
+    // =========================================================================
+    // OPTIONAL GOOGLE SHEETS INTEGRATION (FOR GITHUB PAGES HOSTING)
+    // Paste your deployed Google Apps Script Web App URL below to automatically
+    // log submitted JSON responses into a Google Sheet. Leave empty ("") for
+    // standalone offline/CSV export mode.
+    // =========================================================================
+    const GOOGLE_SCRIPT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzup8gEgFX1ql4C_s0Ny1tn4SYc9s2u0WaiCJAls9koD7m52998hMSvzG0qeyQvZJd2/exec";
+
+    const STORAGE_KEY = "ev_battery_tism_survey_v1";
+
+    // Authoritative 11 Factors & 33 Sub-factors (Verbatim from TISM Reduced Factor Set.docx)
+    const FACTORS = [
+      {
+        code: "F1",
+        shortLabel: "Unpredictable battery returns",
+        gridLabel: "Return Uncertainty",
+        official: "Uncertainty in end-of-life battery returns",
+        subfactors: [
+          "F1.1 Retirement-volume forecasts",
+          "F1.2 Retirement timing & end-of-life condition",
+          "F1.3 Feedstock shortage & plant capacity utilisation"
+        ],
+        plainMeaning: "Not knowing how many used EV batteries will return, when they will arrive, or what condition they will be in."
+      },
+      {
+        code: "F2",
+        shortLabel: "Different battery designs & chemistries",
+        gridLabel: "Chemistry & Design",
+        official: "Battery chemistry & design heterogeneity",
+        subfactors: [
+          "F2.1 Cathode chemistry mix (NMC/NCA, LFP)",
+          "F2.2 Pack format variability & lack of standardisation",
+          "F2.3 Design for disassembly"
+        ],
+        plainMeaning: "Variations in battery chemistry (LFP vs. NMC/NCA), non-standard pack shapes across brands, and ease of opening packs."
+      },
+      {
+        code: "F3",
+        shortLabel: "Battery health testing & data tracking",
+        gridLabel: "Health & Tracking",
+        official: "Battery health diagnostics & data traceability",
+        subfactors: [
+          "F3.1 SOH / remaining-useful-life estimation",
+          "F3.2 Digital battery passport",
+          "F3.3 Data sharing & data scarcity across actors"
+        ],
+        plainMeaning: "Testing remaining useful life (State of Health), digital battery passports, and data shared across stakeholders."
+      },
+      {
+        code: "F4",
+        shortLabel: "AI & smart decision tools",
+        gridLabel: "AI Decision Tools",
+        official: "AI-driven decision support (network & plant level)",
+        subfactors: [
+          "F4.1 ML forecasting of return volumes",
+          "F4.2 ML grading & routing (reuse / recycle)",
+          "F4.3 Integrated prediction–optimisation & digital twins",
+          "F4.4 ML-guided recovery process optimisation & monitoring"
+        ],
+        plainMeaning: "Using AI, machine learning, and digital twins to forecast returns, sort batteries, and optimise plant operations."
+      },
+      {
+        code: "F5",
+        shortLabel: "Safe dismantling & pre-treatment steps",
+        gridLabel: "Pre-treatment",
+        official: "Pre-treatment & disassembly technology level",
+        subfactors: [
+          "F5.1 Manual vs semi-automated vs robotic disassembly",
+          "F5.2 Discharging & deactivation",
+          "F5.3 Mechanical separation & black-mass quality"
+        ],
+        plainMeaning: "Safely draining leftover charge, opening packs (manual or robotic), and shredding into clean black mass."
+      },
+      {
+        code: "F6",
+        shortLabel: "Material recovery technologies",
+        gridLabel: "Recovery Tech",
+        official: "Recovery technology type & maturity",
+        subfactors: [
+          "F6.1 Pyrometallurgy, hydrometallurgy & direct recycling",
+          "F6.2 Emerging recovery routes",
+          "F6.3 Technology readiness & chemistry–technology fit"
+        ],
+        plainMeaning: "Processes that extract usable materials from shredded batteries (pyro/hydro/direct recycling), their maturity, and chemistry fit."
+      },
+      {
+        code: "F7",
+        shortLabel: "Amount & purity of recovered materials",
+        gridLabel: "Yield & Purity",
+        official: "Recovery yield & recovered-material quality",
+        subfactors: [
+          "F7.1 Recovery rates of Li, Co, Ni, Mn and graphite",
+          "F7.2 Battery-grade purity",
+          "F7.3 Closed-loop re-integration into production"
+        ],
+        plainMeaning: "How much Li, Co, Ni, Mn, and graphite is recovered, battery-grade purity, and closed-loop reuse in new batteries."
+      },
+      {
+        code: "F8",
+        shortLabel: "Reuse vs. recycling decisions",
+        gridLabel: "Reuse vs Recycle",
+        official: "Second-life vs recycling allocation",
+        subfactors: [
+          "F8.1 Second-life eligibility & repurposing potential",
+          "F8.2 Delay of material recovery due to reuse"
+        ],
+        plainMeaning: "Deciding whether used EV batteries go to second-life reuse (e.g., stationary storage) or immediate recycling, and the resulting delay in material recovery."
+      },
+      {
+        code: "F9",
+        shortLabel: "Plant locations & collection networks",
+        gridLabel: "Facilities & Network",
+        official: "Facility location, technology configuration & collection network",
+        subfactors: [
+          "F9.1 Location & capacity of collection, testing, dismantling & recycling facilities",
+          "F9.2 Technology configuration per facility (centralised vs decentralised)",
+          "F9.3 Collection channels, transport cost & routing"
+        ],
+        plainMeaning: "Where facilities are built, their capacity, centralised vs. decentralised setup, and collection/transport routes."
+      },
+      {
+        code: "F10",
+        shortLabel: "Costs, profits & buyer demand",
+        gridLabel: "Economic Viability",
+        official: "Economic viability & market for recovered materials",
+        subfactors: [
+          "F10.1 Capital & operating cost by technology type",
+          "F10.2 Metal-price volatility & feedstock value",
+          "F10.3 Offtake market & gate fees"
+        ],
+        plainMeaning: "Financial viability given setup/running costs, metal-price volatility, buyer demand (offtake), and gate fees."
+      },
+      {
+        code: "F11",
+        shortLabel: "Government rules & incentives",
+        gridLabel: "Policy & Rules",
+        official: "Policy, regulation & incentives",
+        subfactors: [
+          "F11.1 EPR obligations",
+          "F11.2 Collection, recovery & recycled-content targets",
+          "F11.3 Subsidies & enforcement"
+        ],
+        plainMeaning: "Government laws and support, including Extended Producer Responsibility (EPR), recycling targets, subsidies, and enforcement."
+      }
+    ];
+
+    const ORG_TYPES = [
+      "EV Manufacturer (OEM)",
+      "Battery Manufacturer",
+      "Recycler / Pre-processor",
+      "Second-Life / Energy Storage",
+      "Logistics & Collection",
+      "Policy / Regulatory Body",
+      "Consulting / Analytics",
+      "Academia / Research",
+      "Other"
+    ];
+
+    // Build all 55 unique pairs (P1 to P55)
+    const PAIRS = [];
+    let pCounter = 1;
+    for (let i = 0; i < FACTORS.length; i++) {
+      for (let j = i + 1; j < FACTORS.length; j++) {
+        PAIRS.push({
+          id: `P${pCounter}`,
+          index: pCounter,
+          i,
+          j,
+          codeA: FACTORS[i].code,
+          codeB: FACTORS[j].code
+        });
+        pCounter++;
+      }
+    }
+
+    // Create blank 11x11 matrix (diagonal = 1, off-diagonal = null)
+    function createEmptyMatrix() {
+      return Array.from({ length: 11 }, (_, r) =>
+        Array.from({ length: 11 }, (_, c) => (r === c ? 1 : null))
+      );
+    }
+
+    // Application State
+    let state = {
+      profile: {
+        name: "",
+        role: "",
+        org: "",
+        qualification: "",
+        orgTypes: [],
+        experience: "",
+        expertise: ""
+      },
+      matrix: createEmptyMatrix(),
+      reasons: {}, // e.g. { "F1->F2": "..." }
+      comments: "",
+      followUpConsent: "",
+      followUpEmail: "",
+      view: "cards",
+      cardFilter: "all",
+      partFilter: "all",
+      submitted: false
+    };
+
+    // Active cell modal tracking
+    let activeModalCell = { r: null, c: null, choice: null };
+
+    // =========================================================================
+    // PERSISTENCE (localStorage)
+    // =========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.matrix) && parsed.matrix.length === 11) {
+            state = { ...state, ...parsed, submitted: false };
+          }
+        }
+      } catch (err) {
+        console.warn("Could not load saved draft:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById("autosave-status");
+        if (el) {
+          el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Saved ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        }
+      } catch (err) {
+        console.warn("Could not save draft:", err);
+      }
+    }
+
+    // =========================================================================
+    // HELPERS FOR PAIR STATE & METRICS
+    // =========================================================================
+    function getPairStatus(pair) {
+      const ab = state.matrix[pair.i][pair.j];
+      const ba = state.matrix[pair.j][pair.i];
+      if (ab === null || ba === null) return "unanswered";
+      if (ab === 1 && ba === 0) return "A_TO_B";
+      if (ab === 0 && ba === 1) return "B_TO_A";
+      if (ab === 1 && ba === 1) return "BOTH";
+      return "NONE";
+    }
+
+    function getSSIMCode(pair) {
+      const ab = state.matrix[pair.i][pair.j];
+      const ba = state.matrix[pair.j][pair.i];
+      if (ab === 1 && ba === 0) return "V";
+      if (ab === 0 && ba === 1) return "A";
+      if (ab === 1 && ba === 1) return "X";
+      return "O";
+    }
+
+    function hasMissingReasonForPair(pair) {
+      const ab = state.matrix[pair.i][pair.j];
+      const ba = state.matrix[pair.j][pair.i];
+      if (ab === 1 && !(state.reasons[`${pair.codeA}->${pair.codeB}`] || "").trim()) return true;
+      if (ba === 1 && !(state.reasons[`${pair.codeB}->${pair.codeA}`] || "").trim()) return true;
+      return false;
+    }
+
+    function computeMetrics() {
+      let completedPairs = 0;
+      let unansweredPairs = 0;
+      let hasEffectPairs = 0;
+      let missingReasonPairs = 0;
+      let totalYesLinks = 0;
+      let totalReasonsWritten = 0;
+
+      for (const p of PAIRS) {
+        const st = getPairStatus(p);
+        if (st === "unanswered") {
+          unansweredPairs++;
+        } else {
+          completedPairs++;
+          if (st !== "NONE") hasEffectPairs++;
+        }
+        if (hasMissingReasonForPair(p)) missingReasonPairs++;
+      }
+
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 11; c++) {
+          if (r !== c && state.matrix[r][c] === 1) {
+            totalYesLinks++;
+            const key = `${FACTORS[r].code}->${FACTORS[c].code}`;
+            if ((state.reasons[key] || "").trim()) totalReasonsWritten++;
+          }
+        }
+      }
+
+      return {
+        completedPairs,
+        unansweredPairs,
+        hasEffectPairs,
+        missingReasonPairs,
+        totalYesLinks,
+        totalReasonsWritten
+      };
+    }
+
+    function updateProgressUI() {
+      const m = computeMetrics();
+      document.getElementById("progress-pairs-count").textContent = m.completedPairs;
+      document.getElementById("progress-bar-fill").style.width = `${Math.round((m.completedPairs / 55) * 100)}%`;
+      document.getElementById("metric-yes").textContent = m.totalYesLinks;
+      document.getElementById("metric-reasons").textContent = m.totalReasonsWritten;
+
+      document.getElementById("count-all").textContent = 55;
+      document.getElementById("count-unanswered").textContent = m.unansweredPairs;
+      document.getElementById("count-has-effect").textContent = m.hasEffectPairs;
+      document.getElementById("count-missing-reason").textContent = m.missingReasonPairs;
+    }
+
+    // =========================================================================
+    // RENDER STATIC REFERENCE GUIDE & PROFILE CONTROLS
+    // =========================================================================
+    function renderReferenceTable() {
+      const tbody = document.getElementById("reference-table-body");
+      tbody.innerHTML = FACTORS.map((f) => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-3.5 align-top">
+            <span class="inline-block font-bold text-navy bg-navy-soft px-2 py-0.5 rounded text-xs mb-1">${f.code}</span>
+            <div class="font-semibold text-slate-800">${f.shortLabel}</div>
+          </td>
+          <td class="py-3 px-3.5 align-top font-medium text-slate-700">${f.official}</td>
+          <td class="py-3 px-3.5 align-top text-slate-600">
+            <ul class="space-y-1">
+              ${f.subfactors.map((sf) => `<li>• ${sf}</li>`).join("")}
+            </ul>
+          </td>
+          <td class="py-3 px-3.5 align-top text-slate-600 leading-relaxed">${f.plainMeaning}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderOrgTypeChips() {
+      const container = document.getElementById("org-type-chips");
+      container.innerHTML = ORG_TYPES.map((type) => {
+        const active = state.profile.orgTypes.includes(type);
+        return `
+          <button
+            type="button"
+            onclick="toggleOrgType('${type.replace(/'/g, "\\'")}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${
+              active
+                ? "bg-tealmuted text-white border-tealmuted shadow-xs"
+                : "bg-white text-slate-600 border-slate-300 hover:border-tealmuted/60 hover:text-navy"
+            }"
+          >
+            ${active ? "✓ " : ""}${type}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleOrgType(type) {
+      const idx = state.profile.orgTypes.indexOf(type);
+      if (idx > -1) state.profile.orgTypes.splice(idx, 1);
+      else state.profile.orgTypes.push(type);
+      renderOrgTypeChips();
+      saveState();
+    }
+
+    function populatePartSelector() {
+      const sel = document.getElementById("part-selector");
+      for (let i = 0; i < 10; i++) {
+        const f = FACTORS[i];
+        const opt = document.createElement("option");
+        opt.value = f.code;
+        opt.textContent = `Part ${i + 1}: ${f.code} — ${f.shortLabel}`;
+        sel.appendChild(opt);
+      }
+      sel.value = state.partFilter;
+    }
+
+    function bindProfileInputs() {
+      const map = [
+        ["prof-name", "name"],
+        ["prof-role", "role"],
+        ["prof-org", "org"],
+        ["prof-qual", "qualification"],
+        ["prof-exp", "experience"],
+        ["prof-expertise", "expertise"]
+      ];
+      map.forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        el.value = state.profile[key] || "";
+        el.addEventListener("input", () => {
+          state.profile[key] = el.value;
+          saveState();
+        });
+      });
+
+      const commentsEl = document.getElementById("extra-comments");
+      commentsEl.value = state.comments || "";
+      commentsEl.addEventListener("input", () => {
+        state.comments = commentsEl.value;
+        saveState();
+      });
+
+      const emailEl = document.getElementById("followup-email");
+      emailEl.value = state.followUpEmail || "";
+      emailEl.addEventListener("input", () => {
+        state.followUpEmail = emailEl.value;
+        saveState();
+      });
+
+      document.querySelectorAll('input[name="followup-consent"]').forEach((radio) => {
+        radio.checked = radio.value === state.followUpConsent;
+        radio.addEventListener("change", () => {
+          state.followUpConsent = radio.value;
+          document.getElementById("followup-email-wrap").classList.toggle("hidden", radio.value !== "yes");
+          saveState();
+        });
+      });
+      document.getElementById("followup-email-wrap").classList.toggle("hidden", state.followUpConsent !== "yes");
+    }
+
+    // =========================================================================
+    // VIEW SWITCHING & FILTERING
+    // =========================================================================
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById("view-cards").classList.toggle("hidden", viewName !== "cards");
+      document.getElementById("view-matrix").classList.toggle("hidden", viewName !== "matrix");
+
+      const tabCards = document.getElementById("tab-cards");
+      const tabMatrix = document.getElementById("tab-matrix");
+      if (viewName === "cards") {
+        tabCards.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-navy shadow-sm";
+        tabMatrix.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-navy";
+        renderCards();
+      } else {
+        tabMatrix.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-navy shadow-sm";
+        tabCards.className = "px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-navy";
+        renderMatrix();
+      }
+      saveState();
+    }
+
+    function setCardFilter(filter) {
+      state.cardFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white transition"
+          : "filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:border-navy/40 transition";
+      });
+      renderCards();
+    }
+
+    function setPartFilter(part) {
+      state.partFilter = part;
+      renderCards();
+    }
+
+    // =========================================================================
+    // RENDER GUIDED 55-PAIR CARDS
+    // =========================================================================
+    function renderCards() {
+      const container = document.getElementById("cards-container");
+      const filtered = PAIRS.filter((p) => {
+        if (state.partFilter !== "all" && p.codeA !== state.partFilter) return false;
+        const st = getPairStatus(p);
+        if (state.cardFilter === "unanswered") return st === "unanswered";
+        if (state.cardFilter === "has_effect") return st === "A_TO_B" || st === "B_TO_A" || st === "BOTH";
+        if (state.cardFilter === "missing_reason") return hasMissingReasonForPair(p);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            <p class="text-sm font-semibold text-navy">No pairs match this filter.</p>
+            <button type="button" onclick="setCardFilter('all'); document.getElementById('part-selector').value='all'; setPartFilter('all');" class="mt-2 text-xs font-semibold text-tealmuted underline">
+              Show all 55 pairs
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((p) => {
+        const fA = FACTORS[p.i];
+        const fB = FACTORS[p.j];
+        const st = getPairStatus(p);
+        const abReason = state.reasons[`${p.codeA}->${p.codeB}`] || "";
+        const baReason = state.reasons[`${p.codeB}->${p.codeA}`] || "";
+        const missingReason = hasMissingReasonForPair(p);
+
+        const btnClass = (isSelected) =>
+          isSelected
+            ? "w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-tealmuted bg-tealmuted-light/70 text-navy font-semibold text-xs sm:text-sm transition flex items-start gap-2.5"
+            : "w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm transition flex items-start gap-2.5";
+
+        const badgeClass =
+          st === "unanswered"
+            ? "bg-slate-100 text-slate-500"
+            : missingReason
+            ? "bg-amber-100 text-amber-800"
+            : "bg-emerald-100 text-emerald-800";
+
+        const badgeText =
+          st === "unanswered"
+            ? "Unanswered"
+            : missingReason
+            ? "Needs 'Why'"
+            : "Completed";
+
+        return `
+          <article id="card-${p.id}" class="rounded-2xl border ${missingReason ? 'border-amber-300' : 'border-slate-200'} bg-white p-4 sm:p-5 shadow-xs transition">
+            <!-- Card Header -->
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-navy text-white">${p.id}</span>
+                <span class="text-xs font-semibold text-slate-500">${p.codeA} &amp; ${p.codeB}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+              </div>
+              <button
+                type="button"
+                onclick="toggleDetails('${p.id}')"
+                class="text-xs font-medium text-tealmuted hover:text-navy underline"
+              >
+                View factor details
+              </button>
+            </div>
+
+            <!-- Collapsible Factor Details -->
+            <div id="details-${p.id}" class="hidden mb-4 grid sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
+              <div>
+                <div class="font-bold text-navy">${fA.code}: ${fA.official}</div>
+                <p class="text-slate-600 mt-1">${fA.plainMeaning}</p>
+                <ul class="mt-1.5 text-slate-500 space-y-0.5">
+                  ${fA.subfactors.map((s) => `<li>• ${s}</li>`).join("")}
+                </ul>
+              </div>
+              <div>
+                <div class="font-bold text-navy">${fB.code}: ${fB.official}</div>
+                <p class="text-slate-600 mt-1">${fB.plainMeaning}</p>
+                <ul class="mt-1.5 text-slate-500 space-y-0.5">
+                  ${fB.subfactors.map((s) => `<li>• ${s}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Plain-English Question -->
+            <h3 class="text-sm sm:text-base font-semibold text-navy mb-3.5 leading-snug">
+              Do <span class="text-tealmuted">${fA.shortLabel.toLowerCase()} (${fA.code})</span> and <span class="text-tealmuted">${fB.shortLabel.toLowerCase()} (${fB.code})</span> directly affect each other?
+            </h3>
+
+            <!-- 4 Directional Buttons -->
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="selectPairOption(${p.i}, ${p.j}, 'A_TO_B')" class="${btnClass(st === 'A_TO_B')}">
+                <span class="font-bold text-tealmuted shrink-0 mt-0.5">${fA.code} → ${fB.code}</span>
+                <span>Only <strong>${fA.shortLabel.toLowerCase()}</strong> affects ${fB.shortLabel.toLowerCase()}</span>
+              </button>
+
+              <button type="button" onclick="selectPairOption(${p.i}, ${p.j}, 'B_TO_A')" class="${btnClass(st === 'B_TO_A')}">
+                <span class="font-bold text-tealmuted shrink-0 mt-0.5">${fB.code} → ${fA.code}</span>
+                <span>Only <strong>${fB.shortLabel.toLowerCase()}</strong> affects ${fA.shortLabel.toLowerCase()}</span>
+              </button>
+
+              <button type="button" onclick="selectPairOption(${p.i}, ${p.j}, 'BOTH')" class="${btnClass(st === 'BOTH')}">
+                <span class="font-bold text-tealmuted shrink-0 mt-0.5">${fA.code} ↔ ${fB.code}</span>
+                <span><strong>Both</strong> directly affect each other</span>
+              </button>
+
+              <button type="button" onclick="selectPairOption(${p.i}, ${p.j}, 'NONE')" class="${btnClass(st === 'NONE')}">
+                <span class="font-bold text-slate-500 shrink-0 mt-0.5">None</span>
+                <span><strong>No direct effect</strong> between them</span>
+              </button>
+            </div>
+
+            <!-- Dynamic "How / Why?" Reason Inputs -->
+            ${(st === 'A_TO_B' || st === 'BOTH') ? `
+              <div class="mt-3.5 pt-3.5 border-t border-slate-100">
+                <label class="block text-xs font-semibold text-navy mb-1.5">
+                  Briefly explain how/why ${fA.shortLabel.toLowerCase()} (${fA.code}) directly affects ${fB.shortLabel.toLowerCase()} (${fB.code}) <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value="${escapeAttr(abReason)}"
+                  oninput="updateReason('${p.codeA}->${p.codeB}', this.value, '${p.id}')"
+                  placeholder="Write 1–2 short sentences..."
+                  class="w-full rounded-xl border ${!abReason.trim() ? 'border-amber-300 bg-amber-50/30' : 'border-slate-300 bg-white'} px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted"
+                />
+              </div>
+            ` : ''}
+
+            ${(st === 'B_TO_A' || st === 'BOTH') ? `
+              <div class="mt-3 ${st === 'B_TO_A' ? 'pt-3.5 border-t border-slate-100' : ''}">
+                <label class="block text-xs font-semibold text-navy mb-1.5">
+                  Briefly explain how/why ${fB.shortLabel.toLowerCase()} (${fB.code}) directly affects ${fA.shortLabel.toLowerCase()} (${fA.code}) <span class="text-rose-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value="${escapeAttr(baReason)}"
+                  oninput="updateReason('${p.codeB}->${p.codeA}', this.value, '${p.id}')"
+                  placeholder="Write 1–2 short sentences..."
+                  class="w-full rounded-xl border ${!baReason.trim() ? 'border-amber-300 bg-amber-50/30' : 'border-slate-300 bg-white'} px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-tealmuted/30 focus:border-tealmuted"
+                />
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectPairOption(i, j, choice) {
+      if (choice === "A_TO_B") {
+        state.matrix[i][j] = 1;
+        state.matrix[j][i] = 0;
+      } else if (choice === "B_TO_A") {
+        state.matrix[i][j] = 0;
+        state.matrix[j][i] = 1;
+      } else if (choice === "BOTH") {
+        state.matrix[i][j] = 1;
+        state.matrix[j][i] = 1;
+      } else if (choice === "NONE") {
+        state.matrix[i][j] = 0;
+        state.matrix[j][i] = 0;
+      }
+      saveState();
+      updateProgressUI();
+      renderCards();
+    }
+
+    function updateReason(key, value, pairId) {
+      state.reasons[key] = value;
+      saveState();
+      updateProgressUI();
+      // Update subtle border styling without losing input focus
+      const card = document.getElementById(`card-${pairId}`);
+      if (card) {
+        const pair = PAIRS.find((x) => x.id === pairId);
+        const missing = hasMissingReasonForPair(pair);
+        card.classList.toggle("border-amber-300", missing);
+        card.classList.toggle("border-slate-200", !missing);
+      }
+    }
+
+    function toggleDetails(pairId) {
+      const el = document.getElementById(`details-${pairId}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    // =========================================================================
+    // RENDER 11×11 INTERACTIVE MATRIX GRID
+    // =========================================================================
+    function renderMatrix() {
+      const table = document.getElementById("matrix-table");
+      let html = `
+        <thead>
+          <tr class="bg-navy text-white">
+            <th class="sticky left-0 z-20 bg-navy p-2.5 text-left font-semibold min-w-[165px] border-r border-navy-light">
+              Row ↓ influences Col →
+            </th>
+            ${FACTORS.map((f) => `
+              <th
+                class="p-2 text-center font-semibold min-w-[82px] border-l border-navy-light/50 cursor-help"
+                title="${escapeAttr(`${f.code}: ${f.official}\n${f.plainMeaning}\nSub-factors: ${f.subfactors.join('; ')}`)}"
+              >
+                <div class="text-xs font-bold">${f.code}</div>
+                <div class="text-[10px] font-normal text-slate-200 leading-tight mt-0.5">${f.gridLabel}</div>
+              </th>
+            `).join("")}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+      `;
+
+      for (let r = 0; r < 11; r++) {
+        const fR = FACTORS[r];
+        html += `<tr class="hover:bg-slate-50/60">`;
+        html += `
+          <td
+            class="sticky left-0 z-10 bg-white p-2.5 font-semibold text-navy border-r border-slate-200 cursor-help"
+            title="${escapeAttr(`${fR.code}: ${fR.official}\n${fR.plainMeaning}\nSub-factors: ${fR.subfactors.join('; ')}`)}"
+          >
+            <span class="inline-block text-[11px] font-bold bg-navy-soft text-navy px-1.5 py-0.5 rounded mr-1">${fR.code}</span>
+            <span class="text-xs">${fR.gridLabel}</span>
+          </td>
+        `;
+
+        for (let c = 0; c < 11; c++) {
+          if (r === c) {
+            html += `
+              <td class="p-1.5 text-center bg-slate-100 text-slate-400 font-semibold border-l border-slate-200 select-none" title="Self (always 1)">
+                1
+              </td>
+            `;
+          } else {
+            const val = state.matrix[r][c];
+            const key = `${FACTORS[r].code}->${FACTORS[c].code}`;
+            const hasReason = !!(state.reasons[key] || "").trim();
+
+            let cellBtn = "";
+            if (val === 1) {
+              cellBtn = `
+                <button
+                  type="button"
+                  onclick="openCellModal(${r}, ${c})"
+                  class="relative w-full py-2 rounded-lg font-bold text-xs bg-tealmuted text-white hover:bg-tealmuted-dark transition ${!hasReason ? 'ring-2 ring-amber-400' : ''}"
+                  title="${hasReason ? 'Yes (1) — Reason: ' + escapeAttr(state.reasons[key]) : 'Yes (1) — Click to add explanation'}"
+                >
+                  Yes (1)
+                  ${hasReason
+                    ? '<span class="absolute top-0.5 right-1 text-[9px] text-emerald-200">✓</span>'
+                    : '<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-300"></span>'
+                  }
+                </button>
+              `;
+            } else if (val === 0) {
+              cellBtn = `
+                <button
+                  type="button"
+                  onclick="openCellModal(${r}, ${c})"
+                  class="w-full py-2 rounded-lg font-medium text-xs bg-slate-100 text-slate-500 hover:bg-slate-200 transition"
+                  title="No direct influence (0) — Click to edit"
+                >
+                  No (0)
+                </button>
+              `;
+            } else {
+              cellBtn = `
+                <button
+                  type="button"
+                  onclick="openCellModal(${r}, ${c})"
+                  class="w-full py-2 rounded-lg font-medium text-xs bg-white border border-dashed border-slate-300 text-slate-400 hover:border-tealmuted hover:text-tealmuted transition"
+                  title="Unfilled — Click to evaluate ${FACTORS[r].code} → ${FACTORS[c].code}"
+                >
+                  —
+                </button>
+              `;
+            }
+
+            html += `<td class="p-1 text-center border-l border-slate-100">${cellBtn}</td>`;
+          }
+        }
+        html += `</tr>`;
+      }
+
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    // =========================================================================
+    // MATRIX CELL MODAL
+    // =========================================================================
+    function openCellModal(r, c) {
+      activeModalCell = { r, c, choice: state.matrix[r][c] };
+      const fR = FACTORS[r];
+      const fC = FACTORS[c];
+      const key = `${fR.code}->${fC.code}`;
+
+      document.getElementById("cell-modal-badge").textContent = `${fR.code} → ${fC.code}`;
+      document.getElementById("cell-modal-title").textContent =
+        `Does ${fR.shortLabel.toLowerCase()} (${fR.code}) directly affect ${fC.shortLabel.toLowerCase()} (${fC.code})?`;
+      document.getElementById("cell-modal-reason").value = state.reasons[key] || "";
+
+      updateCellModalButtons();
+      document.getElementById("cell-modal").classList.remove("hidden");
+    }
+
+    function setCellModalChoice(val) {
+      activeModalCell.choice = val;
+      updateCellModalButtons();
+      if (val === 1) {
+        setTimeout(() => document.getElementById("cell-modal-reason").focus(), 40);
+      }
+    }
+
+    function updateCellModalButtons() {
+      const ch = activeModalCell.choice;
+      const setCls = (id, active, activeClasses) => {
+        const el = document.getElementById(id);
+        el.className = active
+          ? `py-2.5 px-3 rounded-xl border-2 text-xs font-semibold transition ${activeClasses}`
+          : "py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 text-xs font-semibold transition";
+      };
+      setCls("cell-btn-yes", ch === 1, "border-tealmuted bg-tealmuted-light text-tealmuted");
+      setCls("cell-btn-no", ch === 0, "border-navy bg-navy-soft text-navy");
+      setCls("cell-btn-clear", ch === null, "border-slate-400 bg-slate-100 text-slate-700");
+
+      document.getElementById("cell-modal-reason-wrap").classList.toggle("hidden", ch !== 1);
+    }
+
+    function saveCellModal() {
+      const { r, c, choice } = activeModalCell;
+      state.matrix[r][c] = choice;
+      const key = `${FACTORS[r].code}->${FACTORS[c].code}`;
+      if (choice === 1) {
+        state.reasons[key] = document.getElementById("cell-modal-reason").value.trim();
+      }
+      saveState();
+      updateProgressUI();
+      renderMatrix();
+      closeCellModal();
+    }
+
+    function closeCellModal() {
+      document.getElementById("cell-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // BULK ACTIONS & RESET MODALS
+    // =========================================================================
+    function openBulkZeroModal() {
+      let unfilledCount = 0;
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 11; c++) {
+          if (r !== c && state.matrix[r][c] === null) unfilledCount++;
+        }
+      }
+      if (unfilledCount === 0) {
+        showToast("All cells are already filled.");
+        return;
+      }
+      showGeneralModal(
+        "Set Unfilled Items to No Direct Effect?",
+        `<p>There are currently <strong>${unfilledCount}</strong> unfilled directional cells. Marking them as <strong>No (0)</strong> saves time if you have already marked all direct influences you believe exist.</p><p class="text-xs text-slate-500">You can still change any item back to Yes later.</p>`,
+        [
+          { label: "Cancel", cls: "px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100", onClick: closeGeneralModal },
+          {
+            label: "Yes, Set Unfilled to No (0)",
+            cls: "px-4 py-2 rounded-xl text-xs font-semibold bg-tealmuted text-white hover:bg-tealmuted-dark",
+            onClick: () => {
+              for (let r = 0; r < 11; r++) {
+                for (let c = 0; c < 11; c++) {
+                  if (r !== c && state.matrix[r][c] === null) state.matrix[r][c] = 0;
+                }
+              }
+              saveState();
+              updateProgressUI();
+              if (state.view === "cards") renderCards();
+              else renderMatrix();
+              closeGeneralModal();
+              showToast("All unfilled items set to No direct effect (0).");
+            }
+          }
+        ]
+      );
+    }
+
+    function openResetModal() {
+      showGeneralModal(
+        "Reset Saved Draft?",
+        `<p>This will clear all your profile fields, matrix selections, and written explanations on this browser. This action cannot be undone.</p>`,
+        [
+          { label: "Cancel", cls: "px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100", onClick: closeGeneralModal },
+          {
+            label: "Reset Everything",
+            cls: "px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700",
+            onClick: () => {
+              localStorage.removeItem(STORAGE_KEY);
+              state = {
+                profile: { name: "", role: "", org: "", qualification: "", orgTypes: [], experience: "", expertise: "" },
+                matrix: createEmptyMatrix(),
+                reasons: {},
+                comments: "",
+                followUpConsent: "",
+                followUpEmail: "",
+                view: "cards",
+                cardFilter: "all",
+                partFilter: "all",
+                submitted: false
+              };
+              initUI();
+              closeGeneralModal();
+              showToast("Draft has been reset.");
+            }
+          }
+        ]
+      );
+    }
+
+    // =========================================================================
+    // VALIDATION & SUBMISSION
+    // =========================================================================
+    function handleReviewAndSubmit() {
+      // 1. Check required profile fields
+      const missingProfile = [];
+      if (!state.profile.role.trim()) missingProfile.push("Current Role / Designation");
+      if (!state.profile.qualification) missingProfile.push("Highest Educational Qualification");
+      if (!state.profile.experience) missingProfile.push("Years of Relevant Experience");
+      if (!state.profile.expertise.trim()) missingProfile.push("Primary Area of Expertise");
+
+      if (missingProfile.length > 0) {
+        showGeneralModal(
+          "Please Complete Required Profile Fields",
+          `<p>Before submitting, please fill in the following required fields in <strong>Section 1</strong>:</p>
+           <ul class="list-disc pl-5 text-xs text-rose-700 space-y-1">${missingProfile.map((f) => `<li>${f}</li>`).join("")}</ul>`,
+          [
+            {
+              label: "Go to Respondent Profile",
+              cls: "px-4 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-dark",
+              onClick: () => {
+                closeGeneralModal();
+                document.getElementById("section-profile").scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      const m = computeMetrics();
+
+      // 2. Check unanswered pairs
+      if (m.unansweredPairs > 0) {
+        showGeneralModal(
+          `${m.unansweredPairs} Pair${m.unansweredPairs > 1 ? "s" : ""} Still Unanswered`,
+          `<p>You have <strong>${m.unansweredPairs}</strong> pair${m.unansweredPairs > 1 ? "s" : ""} not yet answered. You can jump straight to them, or mark all remaining unanswered pairs as <strong>No direct effect</strong>.</p>`,
+          [
+            {
+              label: "Jump to Unanswered",
+              cls: "px-4 py-2 rounded-xl text-xs font-semibold border border-navy text-navy hover:bg-navy-soft",
+              onClick: () => {
+                closeGeneralModal();
+                switchView("cards");
+                document.getElementById("part-selector").value = "all";
+                state.partFilter = "all";
+                setCardFilter("unanswered");
+                document.getElementById("section-assessment").scrollIntoView({ behavior: "smooth" });
+              }
+            },
+            {
+              label: "Mark Remaining as No Direct Effect",
+              cls: "px-4 py-2 rounded-xl text-xs font-semibold bg-tealmuted text-white hover:bg-tealmuted-dark",
+              onClick: () => {
+                for (let r = 0; r < 11; r++) {
+                  for (let c = 0; c < 11; c++) {
+                    if (r !== c && state.matrix[r][c] === null) state.matrix[r][c] = 0;
+                  }
+                }
+                saveState();
+                updateProgressUI();
+                if (state.view === "cards") renderCards();
+                else renderMatrix();
+                closeGeneralModal();
+                handleReviewAndSubmit();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      // 3. Check Yes links missing a brief "Why" explanation
+      if (m.missingReasonPairs > 0) {
+        showGeneralModal(
+          "Brief Explanations Needed",
+          `<p>You marked a direct influence on <strong>${m.missingReasonPairs}</strong> pair${m.missingReasonPairs > 1 ? "s" : ""} without a brief <em>"How / Why"</em> explanation. Adding 1 short sentence per direct link is essential for this study.</p>`,
+          [
+            {
+              label: "Jump to Missing Reasons",
+              cls: "px-4 py-2 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-dark",
+              onClick: () => {
+                closeGeneralModal();
+                switchView("cards");
+                document.getElementById("part-selector").value = "all";
+                state.partFilter = "all";
+                setCardFilter("missing_reason");
+                document.getElementById("section-assessment").scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      // All valid -> Finalize submission
+      finalizeSubmission();
+    }
+
+    async function finalizeSubmission() {
+      const m = computeMetrics();
+      document.getElementById("summary-pairs").textContent = m.completedPairs;
+      document.getElementById("summary-yes").textContent = m.totalYesLinks;
+      document.getElementById("summary-reasons").textContent = m.totalReasonsWritten;
+
+      document.getElementById("survey-main").classList.add("hidden");
+      document.getElementById("thank-you-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Optional Google Apps Script webhook POST
+      const banner = document.getElementById("webhook-status-banner");
+      if (GOOGLE_SCRIPT_WEBHOOK_URL && GOOGLE_SCRIPT_WEBHOOK_URL.trim().startsWith("http")) {
+        banner.className = "max-w-lg mx-auto text-xs px-4 py-2.5 rounded-xl bg-navy-soft text-navy";
+        banner.textContent = "Sending response to research database...";
+        banner.classList.remove("hidden");
+        try {
+          await fetch(GOOGLE_SCRIPT_WEBHOOK_URL.trim(), {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildFullPayload())
+          });
+          banner.className = "max-w-lg mx-auto text-xs px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800";
+          banner.textContent = "✓ Response transmitted to the research database. You may also download a local copy below.";
+        } catch (err) {
+          banner.className = "max-w-lg mx-auto text-xs px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800";
+          banner.textContent = "Could not reach the online server. Please download the files below and email them to the research team.";
+        }
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function returnToEditSurvey() {
+      document.getElementById("thank-you-view").classList.add("hidden");
+      document.getElementById("survey-main").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // RESEARCH-READY EXPORTS (CSV & JSON)
+    // =========================================================================
+    function buildFullPayload() {
+      const ssim = PAIRS.map((p) => ({
+        pair: p.id,
+        from: p.codeA,
+        to: p.codeB,
+        ssim_code: getSSIMCode(p)
+      }));
+
+      const interpretiveKnowledgeBase = [];
+      for (const p of PAIRS) {
+        const ssimCode = getSSIMCode(p);
+        const abVal = state.matrix[p.i][p.j] === 1 ? 1 : 0;
+        const baVal = state.matrix[p.j][p.i] === 1 ? 1 : 0;
+
+        interpretiveKnowledgeBase.push({
+          pair_code: `${p.id}-A`,
+          from: p.codeA,
+          to: p.codeB,
+          relationship: abVal === 1 ? "Yes" : "No",
+          binary: abVal,
+          ssim_code: ssimCode,
+          explanation: abVal === 1 ? (state.reasons[`${p.codeA}->${p.codeB}`] || "").trim() : ""
+        });
+
+        interpretiveKnowledgeBase.push({
+          pair_code: `${p.id}-B`,
+          from: p.codeB,
+          to: p.codeA,
+          relationship: baVal === 1 ? "Yes" : "No",
+          binary: baVal,
+          ssim_code: ssimCode,
+          explanation: baVal === 1 ? (state.reasons[`${p.codeB}->${p.codeA}`] || "").trim() : ""
+        });
+      }
+
+      return {
+        study: "EV Battery Reverse Supply Chain — TISM Expert Survey (11-Factor Framework)",
+        institution: "Central University of Andhra Pradesh (MBA Business Analytics)",
+        submitted_at: new Date().toISOString(),
+        respondent_profile: state.profile,
+        additional_comments: state.comments,
+        followup_consent: state.followUpConsent,
+        followup_email: state.followUpEmail,
+        factors: FACTORS.map((f) => ({ code: f.code, official: f.official, subfactors: f.subfactors })),
+        ssim_55_pairs: ssim,
+        initial_reachability_matrix_11x11: state.matrix.map((row) => row.map((v) => (v === 1 ? 1 : 0))),
+        interpretive_knowledge_base_110: interpretiveKnowledgeBase
+      };
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? "");
+      if (/[",\n]/.test(str)) return `"${str.replace(/"/g, '""')}"`;
+      return str;
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadIRMCSV() {
+      const header = ["Factor", ...FACTORS.map((f) => f.code)].join(",");
+      const rows = FACTORS.map((f, r) => {
+        const vals = state.matrix[r].map((v, c) => (r === c ? 1 : v === 1 ? 1 : 0));
+        return [csvEscape(`${f.code}: ${f.official}`), ...vals].join(",");
+      });
+      triggerDownload("EV_Battery_IRM_11x11.csv", [header, ...rows].join("\n"), "text/csv;charset=utf-8;");
+      showToast("Downloaded EV_Battery_IRM_11x11.csv");
+    }
+
+    function downloadInterpretiveCSV() {
+      const payload = buildFullPayload();
+      const header = ["Pair Code", "From", "To", "Relationship", "Binary", "SSIM Code (V/A/X/O)", "Expert Explanation"].join(",");
+      const rows = payload.interpretive_knowledge_base_110.map((row) =>
+        [
+          csvEscape(row.pair_code),
+          csvEscape(row.from),
+          csvEscape(row.to),
+          csvEscape(row.relationship),
+          row.binary,
+          csvEscape(row.ssim_code),
+          csvEscape(row.explanation)
+        ].join(",")
+      );
+      triggerDownload("EV_Battery_TISM_Interpretive_Logic.csv", [header, ...rows].join("\n"), "text/csv;charset=utf-8;");
+      showToast("Downloaded EV_Battery_TISM_Interpretive_Logic.csv");
+    }
+
+    function downloadFullJSON() {
+      const payload = buildFullPayload();
+      triggerDownload("EV_Battery_TISM_Full_Response.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8;");
+      showToast("Downloaded EV_Battery_TISM_Full_Response.json");
+    }
+
+    // =========================================================================
+    // UI UTILITIES (PANELS, MODALS, TOAST, ESCAPING)
+    // =========================================================================
+    function togglePanel(panelId, chevronId) {
+      const panel = document.getElementById(panelId);
+      const chev = document.getElementById(chevronId);
+      const isHidden = panel.classList.toggle("hidden");
+      if (chev) chev.classList.toggle("rotate-180", !isHidden);
+    }
+
+    function showGeneralModal(title, bodyHtml, actions) {
+      document.getElementById("general-modal-title").textContent = title;
+      document.getElementById("general-modal-body").innerHTML = bodyHtml;
+      const actionsEl = document.getElementById("general-modal-actions");
+      actionsEl.innerHTML = "";
+      actions.forEach((act) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = act.cls;
+        btn.textContent = act.label;
+        btn.onclick = act.onClick;
+        actionsEl.appendChild(btn);
+      });
+      document.getElementById("general-modal").classList.remove("hidden");
+    }
+
+    function closeGeneralModal() {
+      document.getElementById("general-modal").classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // =========================================================================
+    // INITIALIZE APPLICATION
+    // =========================================================================
+    function initUI() {
+      renderReferenceTable();
+      renderOrgTypeChips();
+      bindProfileInputs();
+      updateProgressUI();
+      switchView(state.view);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      populatePartSelector();
+      initUI();
+    });
+  </script>
+</body>
+</html>
